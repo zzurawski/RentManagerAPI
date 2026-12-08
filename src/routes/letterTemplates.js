@@ -13,7 +13,7 @@ router.get("/", async (req, res, next) => {
 
 router.get("/:templateId/preview/:tenantId", async (req, res, next) => {
   try {
-    const { templateId, tenantId = 2 } = req.params;
+    const { templateId, tenantId } = req.params;
     let htmlResponse = await letterService.previewLetterTemplate(templateId, tenantId);
     
     if (!htmlResponse) {

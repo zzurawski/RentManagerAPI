@@ -15,6 +15,7 @@ async function getLetterTemplates() {
 }
 
 async function previewLetterTemplate(templateId, tenantId) {
+    if(!tenantId) tenantId = 2;
     const url = `/LetterTemplates/${templateId}/MergeLetterTemplate?RecipientIds=${tenantId || 2}&GetOptions=ReturnHTMLStream`;
     try {
         const client = rmClient.getClient();
