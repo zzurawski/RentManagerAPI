@@ -25,7 +25,7 @@ const allowedOrigins = config.allowedOrigins || [
 
 app.use(express.json());
 app.use(
-  cors({origin: '',
+  cors({origin: '*',
     /*origin: (origin, callback) => {
       console.log("CORS origin:", origin);
       if (!origin || allowedOrigins.includes(origin)) {

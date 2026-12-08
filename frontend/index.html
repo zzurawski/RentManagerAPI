@@ -30,6 +30,13 @@
       <input type="password" id="password" name="password" required>
       <label for="dbid">DBID:</label>
       <input type="text" id="dbid" name="dbid" required>
+      <fieldset id="domain-select">
+          <legend>QA or Production environment:</legend>
+          <label for="qa">QA</label>
+          <input type="radio" id="qa" name="server" value="qa">
+          <label for="prod">COM</label>
+          <input type="radio" id="prod" name="server" value="com" checked>
+      </fieldset>
       <button type="submit" id="login-btn">Login</button>
     </form>
   </div>
@@ -37,8 +44,8 @@
   <div id="content"></div>
 
   <script>
-    async function doLogin(user, password, dbid) {
-      const payload = { user: user.trim(), password: password.trim(), dbid: dbid.trim() };
+    async function doLogin(user, password, dbid, server) {
+      const payload = { user: user.trim(), password: password.trim(), dbid: dbid.trim(), server: server };
       if (!payload.user || !payload.password || !payload.dbid) throw new Error('User, password, and dbid are required');
       const origin =  '';
       const endpoint = origin + '/login';
@@ -61,8 +68,10 @@
       const user = document.getElementById('user').value;
       const password = document.getElementById('password').value;
       const dbid = document.getElementById('dbid').value;
+      const server = document.querySelector('input[name="server"]:checked')?.value;
+      console.log('server: ',server);
       try {
-        const result = await doLogin(user, password, dbid);
+        const result = await doLogin(user, password, dbid, server);
         // store token locally for use by other pages
         console.log(result);
         const apiToken = (result && result.apiToken) ? result.apiToken : (typeof result === 'string' ? result : null);

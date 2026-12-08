@@ -3,14 +3,14 @@ const router = express.Router();
 const axios = require('axios');
 const rmClient = require('../helpers/rentManagerClient');
 
-// POST /login expects { user, password, dbid }
+// login with creds for u, p, dbid, and qa/prod
 router.post('/', async (req, res, next) => {
     try {
-        const { user, password, dbid } = req.body || {};
+        const { user, password, dbid, server } = req.body || {};
         if (!user || !password || !dbid) return res.status(400).json({ error: 'user, password and dbid are required' });
 
-        // construct baseURL from dbid, prefer provided dbid; do not mutate .env
-        const baseURL = `https://${dbid}.api.rentmanager.com/`;
+        // construct baseURL from dbid, and domain to include qa or com selection
+        const baseURL = `https://${dbid}.api.rentmanager.${server}/`;
         console.log('Login request for user:', user, 'dbid:', dbid, 'baseURL:', baseURL);
 
         // create a short-lived axios instance for auth against the target baseURL
