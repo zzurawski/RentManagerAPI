@@ -25,8 +25,8 @@ const allowedOrigins = config.allowedOrigins || [
 
 app.use(express.json());
 app.use(
-  cors({
-    origin: (origin, callback) => {
+  cors({origin: '',
+    /*origin: (origin, callback) => {
       console.log("CORS origin:", origin);
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
@@ -34,13 +34,14 @@ app.use(
       }
 
       callback(new Error("CORS origin not allowed"));
-    },
+    },*/
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
+app.options('*',cors());
 
 // Serve frontend static files
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
