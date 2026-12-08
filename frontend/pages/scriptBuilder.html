@@ -87,7 +87,7 @@
         async function loadEntities(selectedEntityType) {
             try {
                 const token = getRmToken();
-                const res = await fetch(`http://localhost:3000/entities/${selectedEntityType.toLowerCase()}`, {
+                const res = await fetch(`/entities/${selectedEntityType.toLowerCase()}`, {
                     headers: token ? { 'X-RM12Api-ApiToken': token } : {}
                 });
                 if (!res.ok) throw new Error('Server returned ' + res.status + ' ' + res.statusText);
@@ -140,7 +140,7 @@
             try {
                 console.debug('Posting script', { script, entityId, entityType });
                 const token = getRmToken();
-                const res = await fetch('http://localhost:3000/scriptbuilder/entity', {
+                const res = await fetch('/scriptbuilder/entity', {
                     method: 'POST',
                     headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { 'X-RM12Api-ApiToken': token } : {}),
                     body: JSON.stringify({ script, entityId, entityType })

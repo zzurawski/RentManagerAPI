@@ -18,7 +18,7 @@
 		const frame = document.getElementById('letter-preview-frame');
 		try {
 			const token = localStorage.getItem('rm_api_token') || window.rmApiToken || '';
-			const res = await fetch(`http://localhost:3000/lettertemplates/${templateId}/preview?tenantId=${tenantId}`, { headers: token ? { 'X-RM12Api-ApiToken': token } : {} });
+			const res = await fetch(`/lettertemplates/${templateId}/preview?tenantId=${tenantId}`, { headers: token ? { 'X-RM12Api-ApiToken': token } : {} });
 			if (!res.ok) throw new Error('Server returned ' + res.status + ' ' + res.statusText);
 			const htmlContent = await res.text();
 			frame.contentDocument.open();
