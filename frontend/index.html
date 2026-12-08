@@ -40,7 +40,7 @@
     async function doLogin(user, password, dbid) {
       const payload = { user: user.trim(), password: password.trim(), dbid: dbid.trim() };
       if (!payload.user || !payload.password || !payload.dbid) throw new Error('User, password, and dbid are required');
-      const origin =  'http://localhost:3000';
+      const origin =  '';
       const endpoint = origin + '/login';
       const res = await fetch(endpoint, {
         method: 'POST',
