@@ -44,7 +44,7 @@
         async function loadLetterTemplates() {
             try {
             const token = getRmToken();
-            const res = await fetch('http://localhost:3000/lettertemplates', { headers: token ? { 'X-RM12Api-ApiToken': token } : {} });
+            const res = await fetch('/lettertemplates', { headers: token ? { 'X-RM12Api-ApiToken': token } : {} });
                 if (!res.ok) throw new Error('Server returned ' + res.status + ' ' + res.statusText);
 
                 const letterTemplates = await res.json();
@@ -99,7 +99,7 @@
             frame.srcdoc = '<p>Loading letter template content...</p>';
             try {
                 const token = getRmToken();
-                const res = await fetch(`http://localhost:3000/lettertemplates/${templateId}/preview/${tenantId}`, { headers: token ? { 'X-RM12Api-ApiToken': token } : {} });
+                const res = await fetch(`/lettertemplates/${templateId}/preview/${tenantId}`, { headers: token ? { 'X-RM12Api-ApiToken': token } : {} });
                 if (!res.ok) throw new Error('Server returned ' + res.status + ' ' + res.statusText);
 
                 let responseText = await res.text();
